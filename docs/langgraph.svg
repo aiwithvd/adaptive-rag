@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="940" viewBox="0 0 840 940" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#334155"/>
+    </marker>
+    <marker id="ad" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#b45309"/>
+    </marker>
+    <style>
+      .n{fill:#e0f2fe;stroke:#0284c7;stroke-width:1.5}
+      .router{fill:#fef3c7;stroke:#b45309;stroke-width:1.5}
+      .term{stroke-width:1.5}
+      .lbl{font-size:13px;fill:#0f172a;text-anchor:middle}
+      .term-lbl{font-size:12.5px;fill:#0f172a;text-anchor:middle;font-style:italic}
+      .e{stroke:#334155;stroke-width:1.6;fill:none}
+      .ed{stroke:#b45309;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+      .el{font-size:10.5px;fill:#334155}
+      .eld{font-size:10.5px;fill:#b45309}
+      .title{font-size:18px;fill:#0f172a;font-weight:700}
+      .cap{font-size:11px;fill:#64748b}
+    </style>
+  </defs>
+
+  <text x="30" y="30" class="title">Compiled LangGraph graph — skill-parametrized hybrid RAG</text>
+  <text x="30" y="50" class="cap">Mirrors app/graph/build.py · solid = direct edge · dashed amber = conditional route (route_after_grade / route_reflect)</text>
+
+  <!-- edges first (under nodes) -->
+  <!-- spine -->
+  <path class="e" d="M410,98 V120" marker-end="url(#a)"/>
+  <path class="e" d="M410,166 V196" marker-end="url(#a)"/>
+  <path class="e" d="M410,242 V272" marker-end="url(#a)"/>
+  <path class="e" d="M410,318 V348" marker-end="url(#a)"/>
+  <!-- grade -> build_context (relevant) -->
+  <path class="ed" d="M410,394 V474" marker-end="url(#ad)"/>
+  <text x="424" y="440" class="eld">relevant</text>
+  <!-- build_context -> generate -> reflect -->
+  <path class="e" d="M410,520 V552" marker-end="url(#a)"/>
+  <path class="e" d="M410,598 V628" marker-end="url(#a)"/>
+  <!-- reflect -> finalize -->
+  <path class="ed" d="M410,674 V800" marker-end="url(#ad)"/>
+  <text x="424" y="742" class="eld">accepted</text>
+  <!-- finalize -> end -->
+  <path class="e" d="M410,846 V872" marker-end="url(#a)"/>
+
+  <!-- grade -> web_search -->
+  <path class="ed" d="M525,360 C566,360 560,418 588,418" marker-end="url(#ad)"/>
+  <text x="540" y="352" class="eld">web_search</text>
+  <!-- grade -> give_up -->
+  <path class="ed" d="M525,378 C572,392 566,500 588,500" marker-end="url(#ad)"/>
+  <text x="560" y="486" class="eld">give_up</text>
+  <!-- grade -> rewrite_query -->
+  <path class="ed" d="M295,366 C250,366 244,440 230,440" marker-end="url(#ad)"/>
+  <text x="232" y="356" class="eld">rewrite</text>
+  <!-- web_search -> build_context -->
+  <path class="e" d="M640,440 C640,474 560,496 525,496" marker-end="url(#a)"/>
+  <!-- reflect -> prepare_regen -->
+  <path class="ed" d="M525,650 C566,650 560,580 588,580" marker-end="url(#ad)"/>
+  <text x="556" y="606" class="eld">not grounded</text>
+  <!-- prepare_regen -> generate (loop) -->
+  <path class="e" d="M588,575 H525" marker-end="url(#a)"/>
+  <text x="540" y="568" class="el">×1</text>
+  <!-- reflect -> rewrite_query (off-topic) -->
+  <path class="ed" d="M295,656 C190,656 130,560 130,462" marker-end="url(#ad)"/>
+  <text x="120" y="600" class="eld">off-topic</text>
+  <!-- rewrite_query -> retrieve_vector -->
+  <path class="e" d="M130,418 V216 H295" marker-end="url(#a)"/>
+  <text x="138" y="320" class="el">re-retrieve</text>
+  <!-- give_up -> finalize -->
+  <path class="e" d="M640,520 V820 H525" marker-end="url(#a)"/>
+
+  <!-- nodes -->
+  <rect x="350" y="64" width="120" height="34" rx="17" ry="17" class="term" fill="#dcfce7" stroke="#15803d"/>
+  <text x="410" y="86" class="term-lbl">__start__</text>
+
+  <rect x="295" y="120" width="230" height="46" rx="8" ry="8" class="n"/>
+  <text x="410" y="148" class="lbl">contextualize</text>
+
+  <rect x="295" y="196" width="230" height="46" rx="8" ry="8" class="n"/>
+  <text x="410" y="224" class="lbl">retrieve_vector</text>
+
+  <rect x="295" y="272" width="230" height="46" rx="8" ry="8" class="n"/>
+  <text x="410" y="300" class="lbl">rerank_vector</text>
+
+  <rect x="295" y="348" width="230" height="46" rx="8" ry="8" class="router"/>
+  <text x="410" y="376" class="lbl">grade_documents</text>
+
+  <rect x="295" y="474" width="230" height="46" rx="8" ry="8" class="n"/>
+  <text x="410" y="502" class="lbl">build_context</text>
+
+  <rect x="295" y="552" width="230" height="46" rx="8" ry="8" class="n"/>
+  <text x="410" y="580" class="lbl">generate</text>
+
+  <rect x="295" y="628" width="230" height="46" rx="8" ry="8" class="router"/>
+  <text x="410" y="656" class="lbl">reflect</text>
+
+  <rect x="295" y="800" width="230" height="46" rx="8" ry="8" class="n"/>
+  <text x="410" y="828" class="lbl">finalize</text>
+
+  <rect x="350" y="872" width="120" height="34" rx="17" ry="17" class="term" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="410" y="894" class="term-lbl">__end__</text>
+
+  <!-- branch nodes -->
+  <rect x="588" y="396" width="222" height="46" rx="8" ry="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="699" y="424" class="lbl">web_search_node</text>
+
+  <rect x="588" y="478" width="222" height="44" rx="8" ry="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="699" y="505" class="lbl">give_up</text>
+
+  <rect x="588" y="558" width="222" height="44" rx="8" ry="8" class="n"/>
+  <text x="699" y="585" class="lbl">prepare_regen</text>
+
+  <rect x="20" y="418" width="220" height="44" rx="8" ry="8" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <text x="130" y="445" class="lbl">rewrite_query</text>
+
+  <!-- legend -->
+  <rect x="588" y="640" width="222" height="120" rx="8" ry="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="600" y="660" class="cap" font-weight="700">Legend</text>
+  <line x1="600" y1="676" x2="636" y2="676" class="e" marker-end="url(#a)"/>
+  <text x="646" y="680" class="cap">direct edge</text>
+  <line x1="600" y1="698" x2="636" y2="698" class="ed" marker-end="url(#ad)"/>
+  <text x="646" y="702" class="cap">conditional route</text>
+  <rect x="600" y="712" width="20" height="12" class="router"/>
+  <text x="646" y="722" class="cap">router node</text>
+  <rect x="600" y="732" width="20" height="12" fill="#dcfce7" stroke="#15803d"/>
+  <text x="646" y="742" class="cap">start / web · green</text>
+</svg>

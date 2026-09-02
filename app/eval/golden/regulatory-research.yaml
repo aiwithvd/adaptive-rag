@@ -1,0 +1,95 @@
+# Golden Q&A for the regulatory-research skill (offline eval only).
+#
+# Each item carries a reference `expected_output` so the offline harness can run
+# the reference-based contextual metrics (recall + precision) that the live path
+# cannot. Keep answers grounded in the ingested corpus topics (skill.yaml) so
+# ContextualRecall is measuring retrieval, not answer phrasing.
+#
+# These are jurisdiction-neutral templates. Replace the questions and reference
+# answers with ones grounded in the sources you actually ingest.
+#
+# Schema: id, question, expected_output, skill, web_search (optional, default false)
+
+- id: reg-related-party-loan
+  skill: regulatory-research
+  question: >
+    A client's private company lent them a large sum in the prior year under a
+    complying unsecured loan. What is the minimum yearly repayment requirement
+    and what happens if it is not met?
+  expected_output: >
+    Under the related-party loan rules, a complying loan must have a written
+    agreement before the company's lodgement day, a maximum term (shorter if
+    unsecured, longer if secured over real property), and interest at or above
+    the published benchmark rate. The borrower must make a minimum yearly
+    repayment each year, calculated on the opening balance using the benchmark
+    rate and the remaining term. If the minimum repayment is not made by year
+    end, the shortfall is treated as a deemed distribution assessable to the
+    borrower.
+
+- id: reg-anti-avoidance-purpose
+  skill: regulatory-research
+  question: >
+    What does the general anti-avoidance rule require before the regulator can
+    cancel a tax benefit from a scheme?
+  expected_output: >
+    The general anti-avoidance rule applies where there is a scheme, a tax
+    benefit obtained in connection with it, and, having regard to the listed
+    objective factors such as the manner the scheme was carried out, its form
+    and substance, its timing and its result, it would be concluded that a
+    participant entered into it for the dominant purpose of obtaining that tax
+    benefit. Where all three elements are present the regulator may cancel the
+    benefit and impose penalties.
+
+- id: reg-small-business-concessions
+  skill: regulatory-research
+  question: >
+    What are the basic conditions a taxpayer must satisfy to access the small
+    business capital gains concessions?
+  expected_output: >
+    The basic conditions are that a capital gains event happens to an asset the
+    taxpayer owns, the event would otherwise produce a capital gain, the
+    taxpayer satisfies either the turnover test or the net asset value test,
+    and the asset satisfies the active asset test. Where the asset is a share
+    or a trust interest there are additional conditions about significant
+    individuals and the entity's own active assets.
+
+- id: reg-personal-services-tests
+  skill: regulatory-research
+  question: >
+    How does a contractor show that their personal services income is earned by
+    a personal services business rather than attributed to them personally?
+  expected_output: >
+    Income from an individual's personal effort is attributed to that
+    individual unless the entity earning it is a personal services business.
+    The entity qualifies if it passes the results test, or if less than a set
+    share of its personal services income comes from one client and it passes
+    at least one of the unrelated clients test, the employment test or the
+    business premises test. Failing those, a determination from the regulator
+    can still confirm business status.
+
+- id: reg-deceased-estate-rollover
+  skill: regulatory-research
+  question: >
+    When a person dies holding assets, what happens for capital gains purposes
+    and when does a gain arise for the beneficiary?
+  expected_output: >
+    Death itself does not trigger a capital gain. Assets pass to the estate and
+    then to beneficiaries with a rollover, so no gain arises at that point. The
+    beneficiary generally takes the deceased's cost base for assets acquired
+    after the capital gains regime commenced, or market value at death for
+    earlier assets. A gain arises when the beneficiary later disposes of the
+    asset. A main residence may be exempt if sold within a set period after
+    death or if it remained the home of a qualifying person.
+
+- id: reg-residency-resides
+  skill: regulatory-research
+  question: >
+    How does an individual determine whether they are resident for tax purposes?
+  expected_output: >
+    An individual is resident if they satisfy any one of the statutory tests.
+    The primary test is the ordinary concepts test, whether the person resides
+    in the jurisdiction, which weighs physical presence, intention and purpose,
+    family and business ties, and the maintenance of a home. The other tests
+    look at domicile combined with the absence of a permanent place of abode
+    elsewhere, a day-count threshold within the year, and membership of
+    specified government schemes.

@@ -1,0 +1,71 @@
+# Retrieval + ingestion config for the retirement-planning skill.
+#
+# Retirement strategy leans on regulator guidance and the retirement-account
+# provisions of the legislation; case law is rare, so the case-law source is
+# optional. A specialist industry association is added as a credible web-fallback
+# source alongside the professional bodies.
+#
+# The hostnames below are placeholders. Point them at the regulator, legislation
+# and case-law sites for your jurisdiction before ingesting.
+
+name: retirement-planning
+display_name: Retirement Planning
+description: >
+  Research the current retirement-account rules (contribution caps, transfer limits,
+  pension rules) and build personalised contribution, pension and estate strategies
+  with a client email draft plus practitioner file note.
+
+web_mode: fallback
+
+vector_sources:
+  - regulator.example
+  - legislation.example
+  - caselaw.example
+
+web_allowlist:
+  - regulator.example
+  - legislation.example
+  - caselaw.example
+  - industry-association.example
+  - professional-body-one.example
+  - professional-body-two.example
+
+ingest:
+  references: false
+  topics:
+    - act_section: "Pre-tax contribution cap"
+      topic: "annual limit on concessional contributions"
+      query: "concessional contributions cap salary sacrifice personal deductible contribution"
+    - act_section: "Carry-forward of unused caps"
+      topic: "using prior years' unused concessional cap"
+      query: "carry forward unused concessional contributions cap total balance threshold"
+    - act_section: "After-tax contribution cap and bring-forward"
+      topic: "non-concessional contributions and the bring-forward rule"
+      query: "non-concessional contributions cap bring forward rule total balance"
+    - act_section: "Downsizer contribution"
+      topic: "contribution from the sale of a main residence"
+      query: "downsizer contribution main residence age threshold amount limit"
+    - act_section: "High-income contribution surcharge"
+      topic: "additional tax on contributions above an income threshold"
+      query: "additional contributions tax high income earners threshold"
+    - act_section: "Lifetime transfer limit"
+      topic: "cap on amounts moved into the retirement phase"
+      query: "transfer balance cap retirement phase pension indexation"
+    - act_section: "Exempt pension earnings"
+      topic: "tax treatment of assets supporting a retirement-phase pension"
+      query: "exempt current pension income retirement phase earnings"
+    - act_section: "Pension payment tax"
+      topic: "tax on pension payments by age"
+      query: "pension payments tax free age threshold taxable component"
+    - act_section: "Access age and conditions of release"
+      topic: "when retirement savings can be accessed"
+      query: "preservation age conditions of release retirement"
+    - act_section: "Contribution splitting"
+      topic: "splitting contributions to a spouse"
+      query: "contribution splitting spouse percentage concessional"
+    - act_section: "Spouse contribution offset"
+      topic: "tax offset for contributions to a low-income spouse"
+      query: "spouse contribution tax offset low income threshold"
+    - act_section: "Transition-phase pension"
+      topic: "drawing a pension while still working"
+      query: "transition to retirement income stream maximum drawdown earnings tax"

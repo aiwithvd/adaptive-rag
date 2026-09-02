@@ -1,0 +1,71 @@
+# Retrieval + ingestion config for the regulatory-research skill.
+#
+# vector_sources: official domains this skill retrieves from in the vector DB.
+# web_allowlist:  hosts the web-search fallback may read (official sites plus
+#                 professional bodies), used only when the vector DB cannot answer
+#                 and web_search is on.
+# ingest.topics:  act/section/topic seeds; each drives an allowlisted search whose
+#                 fetched pages are hashed and upserted (tagged skill + domain).
+#
+# The hostnames below are placeholders. Point them at the regulator, legislation
+# and case-law sites for your jurisdiction before ingesting.
+
+name: regulatory-research
+display_name: Regulatory Research
+description: >
+  Find and summarise regulator rulings, legislation and case law for a regulated
+  finance and legal practice, with a client email draft plus practitioner notes.
+
+web_mode: fallback
+
+vector_sources:
+  - regulator.example
+  - legislation.example
+  - caselaw.example
+
+web_allowlist:
+  - regulator.example
+  - legislation.example
+  - caselaw.example
+  - professional-body-one.example
+  - professional-body-two.example
+
+ingest:
+  references: true
+  topics:
+    - act_section: "Related-party loan rules"
+      topic: "loans from a private company to its owners"
+      query: "private company loan to shareholder deemed distribution complying loan minimum repayment"
+    - act_section: "General anti-avoidance rule"
+      topic: "schemes with a dominant purpose of obtaining a tax benefit"
+      query: "general anti avoidance rule dominant purpose scheme tax benefit"
+    - act_section: "Trust distribution rules"
+      topic: "present entitlement and distributions to beneficiaries"
+      query: "trust net income present entitlement beneficiary distribution reimbursement agreement"
+    - act_section: "Small business capital gains concessions"
+      topic: "concessions on the sale of an active business asset"
+      query: "small business capital gains concessions basic conditions active asset"
+    - act_section: "Capital allowances"
+      topic: "depreciation of business assets"
+      query: "capital allowances depreciating asset decline in value effective life"
+    - act_section: "Personal services income rules"
+      topic: "income from an individual's personal effort"
+      query: "personal services income attribution personal services business tests"
+    - act_section: "Consumption tax on property"
+      topic: "taxable supplies of real property"
+      query: "consumption tax taxable supply real property going concern margin scheme"
+    - act_section: "Employee benefit rules"
+      topic: "taxable value of a car provided to an employee"
+      query: "fringe benefit car statutory formula operating cost method taxable value"
+    - act_section: "Individual residency tests"
+      topic: "whether an individual is resident for tax purposes"
+      query: "individual tax residency resides test domicile test day count test"
+    - act_section: "Deceased estate rules"
+      topic: "capital gains and income during estate administration"
+      query: "deceased estate capital gains rollover main residence administration period"
+    - act_section: "Retirement contribution caps"
+      topic: "concessional and non-concessional contribution limits"
+      query: "retirement account contribution caps carry forward unused cap"
+    - act_section: "General deduction rule"
+      topic: "expenses incurred in producing assessable income"
+      query: "general deduction incurred in producing assessable income nexus"

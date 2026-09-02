@@ -1,0 +1,27 @@
+# Configurable corpus seeds.
+#
+# Each entry drives one allowlisted DuckDuckGo search. The crawler fetches the
+# resulting pages from the allowed domains, hashes them, and upserts changed
+# pages into Milvus. Replace these generic seeds with the acts, sections and
+# topics for your jurisdiction to grow the corpus.
+
+topics:
+  - act_section: "General deduction rule"
+    topic: "expenses incurred in producing assessable income"
+    query: "general deduction incurred in producing assessable income"
+
+  - act_section: "Capital allowances"
+    topic: "depreciation of business assets"
+    query: "capital allowances depreciating assets deduction decline in value"
+
+  - act_section: "Consumption tax"
+    topic: "what makes a supply taxable"
+    query: "consumption tax taxable supply registration threshold"
+
+  - act_section: "General anti-avoidance rule"
+    topic: "schemes with a dominant purpose of obtaining a tax benefit"
+    query: "general anti avoidance rule scheme dominant purpose tax benefit"
+
+  - act_section: "Employee benefits tax"
+    topic: "taxable value of non-cash benefits"
+    query: "fringe benefits tax taxable value employee benefit"

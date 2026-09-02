@@ -1,0 +1,87 @@
+# Golden Q&A for the retirement-planning skill (offline eval only).
+#
+# Reference answers grounded in the ingested retirement-planning corpus topics
+# (skill.yaml). Caps are indexed periodically; answers state the rule and where
+# the figure comes from so ContextualRecall measures retrieval quality, not the
+# currency of a memorised number.
+#
+# These are jurisdiction-neutral templates. Replace the questions and reference
+# answers with ones grounded in the sources you actually ingest.
+#
+# Schema: id, question, expected_output, skill, web_search (optional, default false)
+
+- id: ret-pretax-cap
+  skill: retirement-planning
+  question: >
+    What counts towards the pre-tax contribution cap and what happens if a
+    client exceeds it?
+  expected_output: >
+    The pre-tax cap covers employer contributions, salary sacrifice and
+    personal contributions for which a deduction is claimed. The cap is indexed
+    and the current figure should be confirmed from the regulator. Excess
+    pre-tax contributions are added to the client's assessable income and taxed
+    at their marginal rate, with an offset for the tax already paid inside the
+    fund, and the excess can usually be released.
+
+- id: ret-carry-forward
+  skill: retirement-planning
+  question: >
+    When can a client use unused pre-tax cap from earlier years?
+  expected_output: >
+    A client can carry forward unused pre-tax cap amounts from a limited number
+    of prior years, provided their total retirement balance at the end of the
+    previous year was below the threshold set in the legislation. The unused
+    amounts are used in order from the earliest year. This suits lumpy income
+    years such as a business sale or a large capital gain.
+
+- id: ret-aftertax-bring-forward
+  skill: retirement-planning
+  question: >
+    How does the bring-forward rule for after-tax contributions work?
+  expected_output: >
+    A client under the age limit can bring forward up to several years of the
+    after-tax cap into one year. The number of years available depends on their
+    total balance at the end of the previous year, stepping down as the balance
+    rises and reaching nil once the balance reaches the general transfer limit.
+    Contributions above the available amount are excess after-tax contributions.
+
+- id: ret-downsizer
+  skill: retirement-planning
+  question: >
+    What are the conditions for a downsizer contribution?
+  expected_output: >
+    The client must be at or above the age threshold, the contribution must
+    come from the sale of a home they or their spouse owned for at least the
+    minimum holding period, the home must have qualified for at least a partial
+    main residence exemption, the contribution must be made within the set
+    window after settlement, and the client must elect to treat it as a
+    downsizer contribution. It sits outside the normal caps and is not limited
+    by the total balance, but it does count towards the transfer limit if used
+    to start a pension.
+
+- id: ret-transfer-limit
+  skill: retirement-planning
+  question: >
+    What is the lifetime transfer limit and what happens if it is exceeded?
+  expected_output: >
+    The lifetime transfer limit caps the total a person can move into the
+    retirement phase over their lifetime. A personal limit may exceed the
+    general limit through proportional indexation where the person has not used
+    their full cap. Credits and debits are tracked in a transfer balance
+    account. If the account exceeds the limit, the regulator issues a
+    determination, the excess must be commuted back to accumulation, and
+    notional earnings on the excess are taxed.
+
+- id: ret-pension-tax-age
+  skill: retirement-planning
+  question: >
+    How are payments from a retirement-phase pension taxed once the client
+    reaches the tax-free age?
+  expected_output: >
+    From the age set in the legislation, payments from a retirement-phase
+    pension are tax-free to the recipient regardless of the taxable and
+    tax-free components. Earnings on the assets supporting the pension are
+    exempt inside the fund. Below that age the tax-free component remains
+    tax-free while the taxable component is taxed at the marginal rate with an
+    offset. The client must still meet the minimum annual drawdown for their
+    age band.

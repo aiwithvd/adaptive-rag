@@ -1,0 +1,38 @@
+%%{init: {'flowchart': {'curve': 'linear'}}}%%
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	contextualize(contextualize)
+	retrieve_vector(retrieve_vector)
+	rerank_vector(rerank_vector)
+	grade_documents(grade_documents)
+	web_search_node(web_search_node)
+	build_context(build_context)
+	generate(generate)
+	reflect(reflect)
+	prepare_regen(prepare_regen)
+	rewrite_query(rewrite_query)
+	give_up(give_up)
+	finalize(finalize)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> contextualize;
+	build_context --> generate;
+	contextualize --> retrieve_vector;
+	finalize --> __end__;
+	generate --> reflect;
+	give_up --> finalize;
+	prepare_regen --> generate;
+	rerank_vector --> grade_documents;
+	retrieve_vector --> rerank_vector;
+	rewrite_query --> retrieve_vector;
+	web_search_node --> build_context;
+	grade_documents -. &nbsp;web_search&nbsp; .-> web_search_node;
+	grade_documents -.-> build_context;
+	grade_documents -.-> rewrite_query;
+	grade_documents -.-> give_up;
+	reflect -.-> prepare_regen;
+	reflect -.-> rewrite_query;
+	reflect -.-> finalize;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
